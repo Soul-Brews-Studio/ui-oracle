@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { API_BASE } from '../api/oracle';
-import { clearStoredHost, hostLabel, isManuallyDisconnected, setManuallyDisconnected, setStoredHost } from '../api/host';
+import { askHost, hostLabel, isManuallyDisconnected, setManuallyDisconnected } from '../api/host';
 
 /**
  * 'disconnected' — the user clicked Disconnect. No probe has run (or will
@@ -99,19 +99,8 @@ function BusyBanner({ onRetry }: { onRetry: () => void }) {
 }
 
 function DisconnectedLanding({ onConnect }: { onConnect: () => void }) {
-  const handleChangeHost = () => {
-    const current = hostLabel();
-    const next = window.prompt(
-      'Enter a new host (e.g. localhost:47778, http://mba.wg:47778). Leave empty to use default.',
-      current.replace(' (default)', ''),
-    );
-    if (next === null) return;
-    setManuallyDisconnected(false);
-    const trimmed = next.trim();
-    if (trimmed === '') clearStoredHost();
-    else setStoredHost(trimmed);
-    window.location.reload();
-  };
+  // An in-app dialog, not the browser's prompt() (Nat 2026-11-30: "no alert").
+  const handleChangeHost = () => { void askHost(); };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
@@ -150,21 +139,8 @@ function UnreachableLanding({
   onRetry: () => void;
   state: 'down' | 'stuck';
 }) {
-  const handleChangeHost = () => {
-    const current = hostLabel();
-    const next = window.prompt(
-      'Enter a new host (e.g. localhost:47778, http://mba.wg:47778). Leave empty to reset to default.',
-      current.replace(' (default)', ''),
-    );
-    if (next === null) return;
-    const trimmed = next.trim();
-    if (trimmed === '') {
-      clearStoredHost();
-    } else {
-      setStoredHost(trimmed);
-    }
-    window.location.reload();
-  };
+  // An in-app dialog, not the browser's prompt() (Nat 2026-11-30: "no alert").
+  const handleChangeHost = () => { void askHost(); };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6">

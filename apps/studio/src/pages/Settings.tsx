@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { PageShell, PageHeader } from '@ui-oracle/shared-ui';
+import { PageShell, PageHeader, askConfirm } from '@ui-oracle/shared-ui';
 import { getSettings, updateSettings, type Settings as SettingsType } from '../api/oracle';
 import { useAuth } from '../contexts/AuthContext';
 import { PasskeysCard } from '../components/PasskeysCard';
@@ -75,7 +75,7 @@ export function Settings() {
   }
 
   async function handleRemovePassword() {
-    if (!confirm('Are you sure you want to remove the password? This will disable authentication.')) {
+    if (!(await askConfirm({ title: 'Remove the password?', body: 'Authentication is turned off with it.', confirm: 'Remove password', danger: true }))) {
       return;
     }
 

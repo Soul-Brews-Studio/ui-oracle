@@ -1,3 +1,4 @@
+import { askConfirm } from '@ui-oracle/shared-ui';
 import { useEffect, useState } from 'react';
 import { addPasskey, listPasskeys, passkeyBlocker, removePasskey, type Passkey } from '../api/passkey';
 
@@ -37,7 +38,7 @@ export function PasskeysCard() {
   }
 
   async function remove(k: Passkey) {
-    if (!confirm(`Remove the passkey "${k.label}"? It will no longer sign in here.`)) return;
+    if (!(await askConfirm({ title: `Remove the passkey "${k.label}"?`, body: 'It will no longer sign in here.', confirm: 'Remove', danger: true }))) return;
     try { await removePasskey(k.id); await refresh(); } catch (e) { setNote({ ok: false, text: (e as Error).message }); }
   }
 

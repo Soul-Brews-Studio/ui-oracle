@@ -1,5 +1,24 @@
 import { clearStoredHost, hostLabel, isDefault, setManuallyDisconnected, setStoredHost } from '../../host';
 import { localStore, idbStore } from '../../cache';
+import { askText } from '../AppDialog';
+
+/** Ask for a new Oracle host in an in-app dialog (no browser prompt). Returns false on Cancel. Empty = default. */
+export async function askHost(): Promise<boolean> {
+  const next = await askText({
+    title: 'Change Oracle host',
+    body: 'The arra server this Studio talks to. Leave empty for the default, localhost:47778.',
+    value: isDefault ? '' : hostLabel().replace(' (default)', ''),
+    placeholder: 'localhost:47778',
+    examples: ['localhost:47778', 'http://<machine>.<tailnet>.ts.net:47778', 'https://oracle.example.com'],
+    confirm: 'Connect',
+  });
+  if (next === null) return false;
+  setManuallyDisconnected(false); // picking a host is an explicit connect intent
+  if (next === '') clearStoredHost();
+  else setStoredHost(next);
+  window.location.reload();
+  return true;
+}
 
 /**
  * Pill button showing the current Oracle host, plus a "Disconnect" button.
@@ -15,17 +34,7 @@ import { localStore, idbStore } from '../../cache';
  * otherwise serve stale data from the old backend after a future reconnect).
  */
 export function HostPicker() {
-  const onClick = () => {
-    const next = window.prompt(
-      'Oracle host (leave empty to use default localhost:47778):\n\nExamples:\n  localhost:47778\n  http://mba.wg:47778\n  https://oracle.example.com',
-      isDefault ? '' : hostLabel().replace(' (default)', ''),
-    );
-    if (next === null) return;
-    setManuallyDisconnected(false); // picking a host is an explicit connect intent
-    if (next.trim() === '') clearStoredHost();
-    else setStoredHost(next.trim());
-    window.location.reload();
-  };
+  const onClick = () => { void askHost(); };
 
   const onDisconnect = async (e: React.MouseEvent) => {
     e.stopPropagation();

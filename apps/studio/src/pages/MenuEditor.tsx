@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PageShell, PageHeader } from '@ui-oracle/shared-ui';
+import { PageShell, PageHeader, askConfirm, askText } from '@ui-oracle/shared-ui';
 import { API_BASE } from '../api/oracle';
 import { cacheBus } from '../lib/cache';
 import {
@@ -73,13 +73,13 @@ export function MenuEditor() {
     act('Saved', () => fetch(`${API_BASE}/menu/items/${id}`, { method: 'PATCH', headers: JSON_H, body: JSON.stringify(patch) }));
   const resetItem = (id: number) =>
     act('Reset', () => fetch(`${API_BASE}/menu/reset/${id}`, { method: 'POST' }));
-  const deleteItem = (id: number) => {
-    if (!confirm('Delete this menu item?')) return;
+  const deleteItem = async (id: number) => {
+    if (!(await askConfirm({ title: 'Delete this menu item?', confirm: 'Delete', danger: true }))) return;
     return act('Deleted', () => fetch(`${API_BASE}/menu/items/${id}`, { method: 'DELETE' }));
   };
   async function addCustom() {
-    const path = prompt('Path (e.g. /my-link):'); if (!path) return;
-    const label = prompt('Label:', path.replace(/^\//, '').replace(/^./, (c) => c.toUpperCase())); if (!label) return;
+    const path = await askText({ title: 'New menu item — path', placeholder: '/my-link' }); if (!path) return;
+    const label = await askText({ title: 'New menu item — label', value: path.replace(/^\//, '').replace(/^./, (c) => c.toUpperCase()) }); if (!label) return;
     const body = JSON.stringify({ path, label, group: 'main', order: 999, source: 'custom', access: 'public' });
     await act('Created', () => fetch(`${API_BASE}/menu/items`, { method: 'POST', headers: JSON_H, body }));
   }

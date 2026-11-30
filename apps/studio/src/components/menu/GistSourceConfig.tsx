@@ -1,3 +1,4 @@
+import { askConfirm } from '@ui-oracle/shared-ui';
 import { useEffect, useState } from 'react';
 import { API_BASE } from '../../api/oracle';
 import { cacheBus } from '../../lib/cache';
@@ -111,7 +112,7 @@ export function GistSourceConfig({ onChanged, showToast }: Props) {
   }
 
   async function resetAll() {
-    if (!confirm('Reset ALL menu edits and custom items? This cannot be undone.')) return;
+    if (!(await askConfirm({ title: 'Reset all menu edits?', body: 'Every edit and custom item goes back to the default menu. This cannot be undone.', confirm: 'Reset all', danger: true }))) return;
     setBusy(true);
     try {
       const res = await fetch(`${API_BASE}/menu/reset-all`, { method: 'POST' });
