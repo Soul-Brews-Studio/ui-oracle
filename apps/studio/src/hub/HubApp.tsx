@@ -53,7 +53,13 @@ export function HubApp({ api = defaultApi }: { api?: HubApi }) {
   const hubName = status?.hub?.name ?? publicHub?.hub ?? null;
   return (
     <div className="min-w-0">
-      <PageHeader title="Hub" subtitle="Machines that joined this hub, how they connect, and what arra stores." actions={
+      <PageHeader title="Hub" subtitle="Machines that joined this hub, how they connect, and what arra stores." tabs={
+        <PillRow label="hub pages">
+          {TABS.map((t) => (
+            <a key={t} href={`#/${t}`} role="tab" aria-selected={tab === t} aria-current={tab === t ? 'page' : undefined} className={`focus-ring ${pillClass(tab === t)}`}>{LABEL[t]}</a>
+          ))}
+        </PillRow>
+      } actions={
         <>
           <span className="text-sm font-semibold text-text">{hubName ? `hub:${hubName}` : 'not a hub'}</span>
           <span data-testid="viewer" className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${owner ? 'status-ok' : 'status-warn'}`}>
@@ -62,11 +68,6 @@ export function HubApp({ api = defaultApi }: { api?: HubApi }) {
           {owner && <label className="flex items-center gap-2 text-sm text-text-muted"><input type="checkbox" className="h-4 w-4 accent-[var(--color-accent)]" checked={showIps} onChange={(e) => setShowIps(e.target.checked)} /> show addresses</label>}
         </>
       } />
-      <PillRow label="hub pages" className="mb-6">
-        {TABS.map((t) => (
-          <a key={t} href={`#/${t}`} role="tab" aria-selected={tab === t} aria-current={tab === t ? 'page' : undefined} className={`focus-ring ${pillClass(tab === t)}`}>{LABEL[t]}</a>
-        ))}
-      </PillRow>
       <div className="grid min-w-0 gap-4">
         <ErrorLine error={error} />
         {tab === 'status' && <StatusView status={status} publicHub={publicHub} />}

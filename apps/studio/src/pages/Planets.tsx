@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { SectionTabs, useNavTo } from '@ui-oracle/shared-ui';
+import { SceneTabBar, SCENE_BAR_H, useNavTo } from '@ui-oracle/shared-ui';
 import { useLocation } from 'react-router-dom';
 import { usePlanetsData } from '../hooks/usePlanetsData';
 import { usePlanetsSearch } from '../hooks/usePlanetsSearch';
@@ -12,7 +12,7 @@ import { TYPE_COLORS } from '../lib/type-colors';
 
 export function Planets() {
   const navigate = useNavTo();
-  // Memory already floats the section tabs over this scene; only the standalone /planets route needs its own.
+  // Inside Memory the section tab bar is Memory's; only the standalone /planets route draws its own.
   const standalone = useLocation().pathname.replace(/\/$/, '').endsWith('/planets');
   const data = usePlanetsData();
   const search = usePlanetsSearch();
@@ -43,8 +43,8 @@ export function Planets() {
   if (data.error) return <PlanetsEmpty message={data.error} />;
   if (data.documents.length === 0) return <PlanetsEmpty />;
 
-  return (
-    <div className="flex h-[calc(100dvh-var(--app-header-h,100px))] overflow-hidden bg-black">
+  const scene = (
+    <div className="flex h-[calc(100dvh-var(--app-header-h,100px)-var(--scene-bar-h,0px))] overflow-hidden bg-black">
       <div className="flex-1 relative overflow-hidden">
         <PlanetsCanvas
           documents={filteredDocs}
@@ -62,9 +62,6 @@ export function Planets() {
           onToggleType={toggleType}
         />
         <NebulaLegend />
-        {standalone && <div className="absolute top-3 left-3 z-20 max-w-[calc(100%-1.5rem)] rounded-[10px] p-1 backdrop-blur-xl border border-white/[0.08]" style={{ background: 'rgba(10, 10, 20, 0.7)' }}>
-          <SectionTabs />
-        </div>}
       </div>
       <PlanetsSidebar
         stats={data.stats}
@@ -77,6 +74,13 @@ export function Planets() {
         model={data.model}
         onSetModel={data.setModel}
       />
+    </div>
+  );
+  if (!standalone) return scene;
+  return (
+    <div style={{ ['--scene-bar-h' as string]: `${SCENE_BAR_H}px` }}>
+      <SceneTabBar />
+      {scene}
     </div>
   );
 }

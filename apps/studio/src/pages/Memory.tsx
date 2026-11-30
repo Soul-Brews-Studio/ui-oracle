@@ -1,4 +1,4 @@
-import { SectionTabs } from '@ui-oracle/shared-ui';
+import { SceneTabBar, SCENE_BAR_H } from '@ui-oracle/shared-ui';
 import { useSearchParams } from 'react-router-dom';
 import { Map } from './Map';
 import { Planets } from './Planets';
@@ -37,19 +37,17 @@ export function Memory() {
   // Switching views is a plain link now (section tabs carry ?view=); it drops ?q= as it always did.
 
   return (
-    <div className="relative">
-      {/* Memory's pages (Feed, Map, Planets, Map 3D, Graph 3D, Canvas) as the one section tab row, floating
-          top-left over the scene: the one free corner (top-centre is each view's search, top-right the fps). */}
-      <div className="absolute top-3 left-3 z-20 max-w-[calc(100%-1.5rem)] rounded-[10px] p-1 backdrop-blur-xl border border-white/[0.08]" style={{ background: 'rgba(10, 10, 20, 0.7)' }}>
-        <SectionTabs />
-      </div>
+    <div className="relative" style={{ ['--scene-bar-h' as string]: `${SCENE_BAR_H}px` }}>
+      {/* Memory's pages as the section tab row, on the page column above the scene (it floated at the
+          scene's top-left corner, 12px from the edge, off every other page's left edge: grid review 2026-11-30). */}
+      <SceneTabBar />
 
       {/* Only the active view is mounted — each builds a full Three.js scene, so
           keeping the others alive would burn GPU and memory for nothing. */}
       {view === 'map' && <Map />}
       {view === 'planets' && <Planets />}
       {(view === 'map3d' || view === 'graph3d') && (
-        <div className="h-[calc(100dvh-var(--app-header-h,100px))] w-full">
+        <div className="h-[calc(100dvh-var(--app-header-h,100px)-var(--scene-bar-h,0px))] w-full">
           <PluginScene plugin={view} />
         </div>
       )}

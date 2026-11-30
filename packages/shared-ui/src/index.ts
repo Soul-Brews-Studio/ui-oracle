@@ -30,6 +30,8 @@ export type {
 export { SubNav } from './components/SubNav';
 export type { SubNavItem } from './components/SubNav';
 export { PageShell } from './components/PageShell';
+export { PageSkeleton } from './components/PageSkeleton';
+export { PageColumn, PAGE_COLUMN, SceneTabBar, SCENE_BAR_H } from './components/PageColumn';
 export { PageHeader } from './components/PageHeader';
 export { PillRow, pillClass } from './components/Pills';
 export { Segmented } from './components/Segmented';

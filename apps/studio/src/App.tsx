@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { BasePathProvider, useBase, withBase, BuildFooter, isManuallyDisconnected } from '@ui-oracle/shared-ui';
+import { BasePathProvider, useBase, withBase, BuildFooter, isManuallyDisconnected, PageSkeleton } from '@ui-oracle/shared-ui';
 import { Header } from './components/Header';
 
 import { Overview } from './pages/Overview';
@@ -39,9 +39,8 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const base = useBase();
 
-  if (isLoading) {
-    return <div style={{ padding: 48, textAlign: 'center', color: '#888' }}>Loading...</div>;
-  }
+  // The page's frame in grey, on the same grid, instead of a bare "Loading..." (Nat 2026-11-30).
+  if (isLoading) return <PageSkeleton />;
 
   if (authEnabled && !isAuthenticated) {
     return <Navigate to={withBase(base, '/login')} state={{ from: location }} replace />;

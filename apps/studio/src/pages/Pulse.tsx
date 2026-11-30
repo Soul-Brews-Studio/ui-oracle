@@ -443,7 +443,6 @@ export function Pulse() {
       <div className="border-b border-border pb-5">
         <div>
           <PageHeader
-            className="!mb-4"
             title="Oracle Pulse"
             subtitle={`${total} events`}
             actions={<>

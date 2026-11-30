@@ -38,6 +38,16 @@ async function probeBackend(): Promise<Exclude<GateState, 'probing' | 'disconnec
   }
 }
 
+/**
+ * Render first, check in the background (Nat 2026-11-30: "it always shows this every time! not cool").
+ * The gate used to hold every page behind "checking backend…" and swap the whole app for a full-page
+ * error when /api/health took longer than 5s, so a busy moment (a restart, one heavy query) blanked
+ * every page. Now:
+ *   probing / ok  -> the app renders at once; each page shows its own loading state while data arrives
+ *   stuck         -> the app stays; a slim banner says the server is busy and re-checks every 5s
+ *   down          -> nothing answers at all (not running / wrong host): the full help page
+ *   disconnected  -> the user chose to disconnect: the full page, no probing
+ */
 export function BackendGate({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<GateState>(
     isManuallyDisconnected() ? 'disconnected' : 'probing',
@@ -48,7 +58,6 @@ export function BackendGate({ children }: { children: React.ReactNode }) {
       setState('disconnected');
       return;
     }
-    setState('probing');
     setState(await probeBackend());
   }, []);
 
@@ -56,22 +65,37 @@ export function BackendGate({ children }: { children: React.ReactNode }) {
     probe();
   }, [probe]);
 
-  if (state === 'ok') return <>{children}</>;
-
-  if (state === 'probing') {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-text-secondary text-sm gap-2">
-        <span className="inline-block w-3 h-3 rounded-full bg-accent animate-pulse" />
-        checking backend…
-      </div>
-    );
-  }
+  // While the server is busy, keep checking quietly; the banner leaves on the first answer.
+  useEffect(() => {
+    if (state !== 'stuck') return;
+    const t = setInterval(probe, PROBE_TIMEOUT_MS);
+    return () => clearInterval(t);
+  }, [state, probe]);
 
   if (state === 'disconnected') {
-    return <DisconnectedLanding onConnect={() => { setManuallyDisconnected(false); probe(); }} />;
+    return <DisconnectedLanding onConnect={() => { setManuallyDisconnected(false); setState('probing'); probe(); }} />;
   }
+  if (state === 'down') return <UnreachableLanding onRetry={() => { setState('probing'); probe(); }} state={state} />;
 
-  return <UnreachableLanding onRetry={probe} state={state} />;
+  return (
+    <>
+      {state === 'stuck' && <BusyBanner onRetry={probe} />}
+      {children}
+    </>
+  );
+}
+
+/** The server accepted the connection but did not answer health within 5s: busy, not gone. */
+function BusyBanner({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div role="status" className="sticky top-0 z-50 flex items-center justify-center gap-3 border-b border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.12)] px-4 py-2 text-[13px] text-[#fbbf24]">
+      <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#f59e0b]" />
+      <span>{hostLabel()} is busy (no answer in 5s). Pages fill in when it answers; checking again every 5s.</span>
+      <button type="button" onClick={onRetry} className="rounded-md border border-[rgba(245,158,11,0.5)] px-2 py-0.5 text-[12px] hover:bg-[rgba(245,158,11,0.15)]">
+        Check now
+      </button>
+    </div>
+  );
 }
 
 function DisconnectedLanding({ onConnect }: { onConnect: () => void }) {
