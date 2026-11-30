@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { PageShell, useNavTo } from '@ui-oracle/shared-ui';
 import { useAuth } from '../contexts/AuthContext';
+import { passkeyBlocker, signInWithPasskey } from '../api/passkey';
 
 export function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, checkAuth } = useAuth();
   const navigate = useNavTo();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -25,6 +26,20 @@ export function Login() {
       }
     } catch (e) {
       setError('Connection error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handlePasskey() {
+    setLoading(true);
+    setError('');
+    try {
+      await signInWithPasskey();
+      await checkAuth();
+      navigate('/');
+    } catch (e) {
+      setError((e as Error).message || 'Passkey sign-in failed');
     } finally {
       setLoading(false);
     }
@@ -64,6 +79,17 @@ export function Login() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        {!passkeyBlocker() && (
+          <button
+            type="button"
+            onClick={handlePasskey}
+            disabled={loading}
+            className="w-full mt-3 bg-transparent border border-border text-text-primary px-4 py-3 rounded-lg text-base font-medium cursor-pointer transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-50"
+          >
+            Sign in with a passkey
+          </button>
+        )}
       </div>
     </PageShell>
   );

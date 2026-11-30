@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { PageShell, PageHeader } from '@ui-oracle/shared-ui';
 import { getSettings, updateSettings, type Settings as SettingsType } from '../api/oracle';
 import { useAuth } from '../contexts/AuthContext';
+import { PasskeysCard } from '../components/PasskeysCard';
 
 export function Settings() {
   const [settings, setSettings] = useState<SettingsType | null>(null);
@@ -163,6 +164,8 @@ export function Settings() {
           {message.text}
         </div>
       )}
+
+      <PasskeysCard />
 
       <div className="bg-bg-card border border-border rounded-xl p-4 md:p-6 mb-6">
         <h2 className="text-lg font-semibold text-text-primary mb-2">Password</h2>
