@@ -95,7 +95,7 @@ export function PasskeysCard() {
           {here.length === 0 && (
             <p className="text-[13px] text-text-muted">
               Not signed in? Get a one-time setup code on the arra machine:{' '}
-              <code className="text-text-primary">curl -s http://127.0.0.1:47778/api/auth/passkey/setup-code</code>
+              <code className="text-text-primary break-all">curl -s http://127.0.0.1:47778/api/auth/passkey/setup-code</code>
             </p>
           )}
         </div>

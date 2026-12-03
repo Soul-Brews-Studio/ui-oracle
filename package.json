@@ -13,6 +13,7 @@
   },
   "scripts": {
     "dev:studio": "bun --cwd apps/studio run dev",
+    "check:spacing": "cd apps/studio && bun run check:spacing",
     "dev:vector": "bun --cwd apps/vector run dev",
     "dev:canvas": "bun --cwd apps/canvas run dev",
     "dev:schedule": "bun --cwd apps/schedule run dev",

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useBase } from '@ui-oracle/shared-ui';
+import { PageShell, useBase } from '@ui-oracle/shared-ui';
 
 const STUDIO_ORIGIN = 'https://studio.buildwithoracle.com';
 
@@ -22,8 +22,8 @@ export function DocRedirect() {
     }
   }, [id, base, navigate]);
   return (
-    <div className="max-w-[1300px] mx-auto py-10 px-6 text-text-secondary">
-      <p className="text-sm">Opening document…</p>
-    </div>
+    <PageShell>
+      <p className="text-sm text-text-secondary">Opening document…</p>
+    </PageShell>
   );
 }

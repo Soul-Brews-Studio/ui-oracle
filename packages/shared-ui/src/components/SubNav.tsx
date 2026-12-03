@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { isSubNavItemActive } from './SubNav-active';
+import { PAGE_COLUMN } from '../tokens';
 
 export type SubNavItem = { path: string; label: string; icon?: string };
 
@@ -28,7 +29,7 @@ export function SubNav({ items, enabled = true }: Props) {
         borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
       }}
     >
-      <nav className="flex items-center gap-1.5 px-6 py-2 max-w-[1400px] mx-auto overflow-x-auto">
+      <nav className={`${PAGE_COLUMN} flex items-center gap-1.5 py-2 overflow-x-auto`}>
         {items.map((it) => {
           const active = isSubNavItemActive(it.path, location.pathname, currentSearch);
           return (

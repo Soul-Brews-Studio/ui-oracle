@@ -27,7 +27,8 @@
     "prepublishOnly": "bun run build",
     "test": "bunx playwright test",
     "test:ui": "bunx playwright test --ui",
-    "shot": "bun e2e/shot.ts"
+    "shot": "bun e2e/shot.ts",
+    "check:spacing": "bun scripts/check-spacing.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

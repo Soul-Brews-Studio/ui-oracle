@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ping } from '../api/oracle';
+import { PAGE_COLUMN } from '@ui-oracle/shared-ui';
 
 /**
  * Soft-mode backend gate. Never blocks the UI.
@@ -36,7 +37,7 @@ export function BackendGate({ children }: { children: (ctx: { backendLive: boole
 function DemoBanner() {
   return (
     <div
-      className="max-w-[1200px] mx-auto mt-4 px-6"
+      className={`${PAGE_COLUMN} mt-4`}
     >
       <div
         className="rounded-xl py-3 px-4 flex items-center gap-3 backdrop-blur-lg"

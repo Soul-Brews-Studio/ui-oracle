@@ -16,6 +16,8 @@
 
 .meta {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
@@ -85,6 +87,12 @@
   border-radius: 4px;
   font-family: monospace;
   margin-left: auto;
+  /* a long project name (qwenaudio/cosyvoice) pushed a 390px phone sideways: shrink and cut instead */
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .universalBadge {

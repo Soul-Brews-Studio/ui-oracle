@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import { SectionTabs } from './SectionNav';
+import { PAGE_COLUMN } from '../tokens';
+
+export { PAGE_COLUMN };
 
 /**
- * The one column every left edge sits on: max 1200px wide with 20px / 24px side gutters (phone / desktop),
- * so its content spans min(1152, W - 48) centred. PageShell's 1400 box + 1152 inner column gives the same
- * edges. The header rows use it too, so the brand, the menu, the page title and a scene's tab bar all start
- * on one line. Before (2026-11-30 grid review, 1440px): brand at x=39, page title at x=139, a 3D scene's tab
- * row at x=12.
+ * A block on the page column (PAGE_COLUMN, tokens.ts). The header rows, PageShell and SceneTabBar all use
+ * it, so the brand, the menu, the page title and a scene's tab bar start on one line. Before (2026-11-30
+ * grid review, 1440px): brand at x=39, page title at x=139, a 3D scene's tab row at x=12.
  */
-export const PAGE_COLUMN = 'mx-auto w-full min-w-0 max-w-[1200px] px-5 md:px-6';
 
 export function PageColumn({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`${PAGE_COLUMN} ${className}`}>{children}</div>;

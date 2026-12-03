@@ -1,17 +1,21 @@
 // Design tokens shared across studio + vector + canvas.
 // Keep this file small — only tokens that multiple apps consume.
 
+/**
+ * THE page column: every left edge (header rows, page titles, tab rows, scene tab bars) sits on it.
+ * Max 1200px with 20px / 24px side gutters (phone / desktop), so content spans min(1152, W - 48), centred.
+ * This is the only place the width and the gutters are written; everything else imports PAGE_COLUMN.
+ * Spacing was fixed five times (11-25..11-30) because this number lived in seven files. Checked by
+ * scripts/check-spacing.mjs.
+ */
+export const PAGE_COLUMN = 'mx-auto w-full min-w-0 max-w-[1200px] px-5 md:px-6';
+
 export const LAYOUT = {
-  /** Default max-width for page containers (px). */
-  maxWidth: '1300px',
-  /** Max-width for the full-bleed header row (px). */
-  headerMaxWidth: '1400px',
-  /** Default horizontal padding (Tailwind scale). */
-  px: 6,
-  /** Default vertical padding (Tailwind scale). */
-  py: 6,
-  /** Page widths (PageShell `width`). One app, three widths. */
-  widths: { reading: '900px', wide: '1152px', form: '640px', full: 'none' },
+  /**
+   * Content caps INSIDE the column (PageShell `width`); they never move the left edge.
+   * `wide` = the whole column, `full` = no column at all (full-screen scenes).
+   */
+  widths: { reading: '900px', wide: 'none', form: '640px', full: 'none' },
 } as const;
 
 export type PageWidth = keyof typeof LAYOUT.widths;

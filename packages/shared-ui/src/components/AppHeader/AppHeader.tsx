@@ -16,6 +16,7 @@ import { SubNav } from '../SubNav';
 import { keepInApp, leavesSelfServedApp } from './external';
 import { SectionLinks } from '../SectionNav';
 import { SpaceSwitcher } from './SpaceSwitcher';
+import { PAGE_COLUMN } from '../../tokens';
 
 const DEFAULT_NAV: NavSet = {
   main: [
@@ -204,7 +205,7 @@ export function AppHeader({
             'linear-gradient(to right, transparent 0%, rgba(125,180,255,0.25) 20%, rgba(180,125,255,0.30) 50%, rgba(125,255,220,0.25) 80%, transparent 100%)',
         }}
       />
-      <div className="flex justify-between items-center gap-4 px-5 md:px-6 py-3 max-w-[1200px] mx-auto">
+      <div className={`${PAGE_COLUMN} flex justify-between items-center gap-4 py-3`}>
         <div className="flex min-w-0 items-center gap-3">
         <Brand label={brandLabel}>
             <VersionChip backendVersion={backendVersion} />
@@ -235,7 +236,7 @@ export function AppHeader({
 
       <nav
         id="app-main-nav"
-        className={`${menuOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-1 px-5 md:px-6 pb-3 max-w-[1200px] mx-auto transition-opacity duration-150 ${
+        className={`${menuOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-1 pb-3 ${PAGE_COLUMN} transition-opacity duration-150 ${
           loaded || sections ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -260,7 +261,7 @@ export function AppHeader({
         </>)}
       </nav>
       {menuOpen && (
-        <div className="lg:hidden flex flex-wrap items-center gap-2 px-5 md:px-6 pb-3 text-xs font-mono max-w-[1200px] mx-auto">
+        <div className={`${PAGE_COLUMN} lg:hidden flex flex-wrap items-center gap-2 pb-3 text-xs font-mono`}>
           {sections && <span className="sm:hidden"><SpaceSwitcher /></span>}
           <HostPicker />
           {topRowExtras}

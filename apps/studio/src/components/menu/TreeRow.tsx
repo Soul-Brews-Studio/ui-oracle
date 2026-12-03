@@ -36,7 +36,7 @@ export function TreeRow({ item, depth, hasChildren, parentOptions, onPatch, onEd
     <div
       ref={setNodeRef}
       style={style}
-      className="flex items-center gap-3 px-3 py-2 rounded-lg bg-bg-elevated border border-border hover:border-accent/30 transition"
+      className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 rounded-lg bg-bg-elevated border border-border hover:border-accent/30 transition"
     >
       <span
         {...attributes}
@@ -58,7 +58,7 @@ export function TreeRow({ item, depth, hasChildren, parentOptions, onPatch, onEd
       />
       <span className="text-xs text-text-secondary font-mono w-10">#{item.position}</span>
       <span className="font-medium flex-none w-40 truncate">{item.label}</span>
-      <code className="text-xs text-text-secondary font-mono flex-1 truncate">{item.path}</code>
+      <code className="min-w-0 basis-32 text-xs text-text-secondary font-mono flex-1 truncate">{item.path}</code>
       <span className={`px-2 py-0.5 rounded text-[10px] border ${GROUP_COLORS[item.groupKey] ?? ''}`}>{item.groupKey}</span>
       <select
         value={item.parentId ?? ''}
