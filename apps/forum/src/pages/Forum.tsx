@@ -63,8 +63,10 @@ export function Forum() {
 
   async function loadThreads() {
     const qs = backendStatus ? `?status=${encodeURIComponent(backendStatus)}` : '';
-    const data = await (await fetch(`${API_BASE}/threads${qs}`)).json();
-    setThreads(data.threads);
+    // The forum is a plugin now: a backend without it answers 404 with no `threads`. Show an empty list, not a blank page.
+    const res = await fetch(`${API_BASE}/threads${qs}`);
+    const data = res.ok ? await res.json() : {};
+    setThreads(Array.isArray(data.threads) ? data.threads : []);
   }
 
   function setThreadParam(id: number) {
